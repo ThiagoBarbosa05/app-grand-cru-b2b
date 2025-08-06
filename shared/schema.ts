@@ -68,7 +68,7 @@ export const customers = pgTable("customers", {
   type: varchar("type", { length: 50 }).notNull(), // restaurante, hotel, bar, distribuidora
   address: text("address"),
   city: varchar("city", { length: 100 }),
-  state: varchar("state", { length: 2 }),
+  state: varchar("state", { length: 50 }),
   postalCode: varchar("postal_code", { length: 10 }),
   contactPerson: varchar("contact_person", { length: 255 }),
   isActive: boolean("is_active").default(true),

@@ -6,6 +6,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
+import NewProductModal from "@/components/NewProductModal";
 
 export default function Products() {
   const [filters, setFilters] = useState({
@@ -63,7 +64,18 @@ export default function Products() {
   }
 
   return (
-    <div className="flex flex-col lg:flex-row gap-6">
+    <div>
+      <div className="flex items-center justify-between mb-8">
+        <h2 className="text-2xl font-bold text-gray-900">Catálogo de Produtos</h2>
+        <NewProductModal>
+          <Button>
+            <i className="fas fa-plus mr-2"></i>
+            Novo Produto
+          </Button>
+        </NewProductModal>
+      </div>
+      
+      <div className="flex flex-col lg:flex-row gap-6">
       {/* Filters Sidebar */}
       <Card className="lg:w-80 h-fit">
         <CardHeader>
@@ -187,7 +199,7 @@ export default function Products() {
                     <h3 className="font-semibold text-gray-900 text-lg">{product.name}</h3>
                   </div>
                   <p className="text-gray-600 text-sm mb-3">
-                    {product.region}, {product.country} • {product.type}
+                    {product.region} • {product.type}
                   </p>
                   <div className="flex items-center mb-4">
                     <div className="flex text-yellow-400">
@@ -226,6 +238,7 @@ export default function Products() {
           </div>
         )}
       </div>
+    </div>
     </div>
   );
 }
