@@ -19,6 +19,25 @@ export default function Products() {
 
   const { data: products, isLoading } = useQuery({
     queryKey: ["/api/products", filters],
+    queryFn: async () => {
+      const params = new URLSearchParams();
+      if (filters.search) params.append('search', filters.search);
+      if (filters.type) params.append('type', filters.type);
+      if (filters.region) params.append('region', filters.region);
+      if (filters.minPrice) params.append('minPrice', filters.minPrice);
+      if (filters.maxPrice) params.append('maxPrice', filters.maxPrice);
+      if (filters.inStock !== undefined) params.append('inStock', filters.inStock.toString());
+      
+      const response = await fetch(`/api/products?${params.toString()}`, {
+        credentials: 'include'
+      });
+      
+      if (!response.ok) {
+        throw new Error(`${response.status}: ${await response.text()}`);
+      }
+      
+      return response.json();
+    },
   });
 
   const handleFilterChange = (key: string, value: any) => {

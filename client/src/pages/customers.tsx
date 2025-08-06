@@ -17,6 +17,23 @@ export default function Customers() {
 
   const { data: customers, isLoading } = useQuery({
     queryKey: ["/api/customers", filters],
+    queryFn: async () => {
+      const params = new URLSearchParams();
+      if (filters.search) params.append('search', filters.search);
+      if (filters.type) params.append('type', filters.type);
+      if (filters.status) params.append('status', filters.status);
+      if (filters.region) params.append('region', filters.region);
+      
+      const response = await fetch(`/api/customers?${params.toString()}`, {
+        credentials: 'include'
+      });
+      
+      if (!response.ok) {
+        throw new Error(`${response.status}: ${await response.text()}`);
+      }
+      
+      return response.json();
+    },
   });
 
   const handleFilterChange = (key: string, value: string) => {

@@ -40,7 +40,7 @@ export default function Dashboard() {
                   {new Intl.NumberFormat('pt-BR', { 
                     style: 'currency', 
                     currency: 'BRL' 
-                  }).format(metrics?.monthlySales || 0)}
+                  }).format((metrics as any)?.monthlySales || 0)}
                 </p>
                 <p className="text-sm text-green-600 mt-1">
                   <i className="fas fa-arrow-up mr-1"></i>
@@ -59,7 +59,7 @@ export default function Dashboard() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm font-medium text-gray-600">Pedidos Pendentes</p>
-                <p className="text-3xl font-bold text-gray-900">{metrics?.pendingOrders || 0}</p>
+                <p className="text-3xl font-bold text-gray-900">{(metrics as any)?.pendingOrders || 0}</p>
                 <p className="text-sm text-amber-600 mt-1">
                   <i className="fas fa-clock mr-1"></i>
                   Requer atenção
@@ -77,7 +77,7 @@ export default function Dashboard() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm font-medium text-gray-600">Clientes Ativos</p>
-                <p className="text-3xl font-bold text-gray-900">{metrics?.activeClients || 0}</p>
+                <p className="text-3xl font-bold text-gray-900">{(metrics as any)?.activeClients || 0}</p>
                 <p className="text-sm text-blue-600 mt-1">
                   <i className="fas fa-user-plus mr-1"></i>
                   Base crescendo
@@ -95,7 +95,7 @@ export default function Dashboard() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm font-medium text-gray-600">Produtos em Estoque</p>
-                <p className="text-3xl font-bold text-gray-900">{metrics?.stockItems || 0}</p>
+                <p className="text-3xl font-bold text-gray-900">{(metrics as any)?.stockItems || 0}</p>
                 <p className="text-sm text-red-600 mt-1">
                   <i className="fas fa-exclamation-triangle mr-1"></i>
                   Monitorar níveis
@@ -143,8 +143,8 @@ export default function Dashboard() {
                 [...Array(3)].map((_, i) => (
                   <Skeleton key={i} className="h-16" />
                 ))
-              ) : topProducts?.length > 0 ? (
-                topProducts.map((product: any) => (
+              ) : (topProducts as any)?.length > 0 ? (
+                (topProducts as any).map((product: any) => (
                   <div key={product.id} className="flex items-center justify-between">
                     <div className="flex items-center">
                       <img 
@@ -190,7 +190,7 @@ export default function Dashboard() {
                 <Skeleton key={i} className="h-16" />
               ))}
             </div>
-          ) : recentOrders?.length > 0 ? (
+          ) : (recentOrders as any)?.length > 0 ? (
             <div className="overflow-x-auto">
               <table className="w-full">
                 <thead className="bg-gray-50">
@@ -203,7 +203,7 @@ export default function Dashboard() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-200">
-                  {recentOrders.map((order: any) => (
+                  {(recentOrders as any).map((order: any) => (
                     <tr key={order.id} className="hover:bg-gray-50">
                       <td className="px-6 py-4 whitespace-nowrap">
                         <span className="font-medium text-gray-900">{order.orderNumber}</span>

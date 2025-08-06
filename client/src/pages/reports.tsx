@@ -12,7 +12,16 @@ export default function Reports() {
   const [exportFormat, setExportFormat] = useState("xlsx");
 
   const { data: salesData, isLoading: salesLoading } = useQuery({
-    queryKey: ["/api/dashboard/sales-data", { months: parseInt(selectedPeriod) }],
+    queryKey: ["/api/dashboard/sales-data", selectedPeriod],
+    queryFn: async () => {
+      const response = await fetch(`/api/dashboard/sales-data?months=${selectedPeriod}`, {
+        credentials: 'include'
+      });
+      if (!response.ok) {
+        throw new Error(`${response.status}: ${await response.text()}`);
+      }
+      return response.json();
+    },
   });
 
   const { data: metrics, isLoading: metricsLoading } = useQuery({
@@ -20,7 +29,16 @@ export default function Reports() {
   });
 
   const { data: topProducts, isLoading: productsLoading } = useQuery({
-    queryKey: ["/api/dashboard/top-products", { limit: 5 }],
+    queryKey: ["/api/dashboard/top-products"],
+    queryFn: async () => {
+      const response = await fetch('/api/dashboard/top-products?limit=5', {
+        credentials: 'include'
+      });
+      if (!response.ok) {
+        throw new Error(`${response.status}: ${await response.text()}`);
+      }
+      return response.json();
+    },
   });
 
   const handleExportReport = () => {
@@ -70,7 +88,7 @@ export default function Reports() {
                   {new Intl.NumberFormat('pt-BR', { 
                     style: 'currency', 
                     currency: 'BRL' 
-                  }).format((metrics?.monthlySales || 0) / 30)}
+                  }).format(((metrics as any)?.monthlySales || 0) / 30)}
                 </span>
               </div>
               <div className="flex justify-between items-center">
@@ -79,7 +97,7 @@ export default function Reports() {
                   {new Intl.NumberFormat('pt-BR', { 
                     style: 'currency', 
                     currency: 'BRL' 
-                  }).format((metrics?.monthlySales || 0) / 4)}
+                  }).format(((metrics as any)?.monthlySales || 0) / 4)}
                 </span>
               </div>
               <div className="flex justify-between items-center">
@@ -88,7 +106,7 @@ export default function Reports() {
                   {new Intl.NumberFormat('pt-BR', { 
                     style: 'currency', 
                     currency: 'BRL' 
-                  }).format(metrics?.monthlySales || 0)}
+                  }).format((metrics as any)?.monthlySales || 0)}
                 </span>
               </div>
               <div className="flex justify-between items-center">
@@ -118,12 +136,12 @@ export default function Reports() {
             <div className="space-y-4">
               <div className="flex justify-between items-center">
                 <span className="text-gray-600">Produtos Ativos</span>
-                <span className="font-semibold">{metrics?.stockItems || 0}</span>
+                <span className="font-semibold">{(metrics as any)?.stockItems || 0}</span>
               </div>
               <div className="flex justify-between items-center">
                 <span className="text-gray-600">Mais Vendido</span>
                 <span className="font-semibold">
-                  {topProducts?.[0]?.name || "Carregando..."}
+                  {(topProducts as any)?.[0]?.name || "Carregando..."}
                 </span>
               </div>
               <div className="flex justify-between items-center">
