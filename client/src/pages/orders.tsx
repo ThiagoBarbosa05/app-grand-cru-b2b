@@ -6,6 +6,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
+import NewOrderModal from "@/components/NewOrderModal";
 
 export default function Orders() {
   const [filters, setFilters] = useState({
@@ -71,10 +72,12 @@ export default function Orders() {
     <div>
       <div className="flex items-center justify-between mb-8">
         <h2 className="text-2xl font-bold text-gray-900">Gestão de Pedidos</h2>
-        <Button>
-          <i className="fas fa-plus mr-2"></i>
-          Novo Pedido
-        </Button>
+        <NewOrderModal>
+          <Button>
+            <i className="fas fa-plus mr-2"></i>
+            Novo Pedido
+          </Button>
+        </NewOrderModal>
       </div>
 
       {/* Filters */}

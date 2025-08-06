@@ -6,6 +6,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
+import NewCustomerModal from "@/components/NewCustomerModal";
 
 export default function Customers() {
   const [filters, setFilters] = useState({
@@ -83,10 +84,12 @@ export default function Customers() {
     <div>
       <div className="flex items-center justify-between mb-8">
         <h2 className="text-2xl font-bold text-gray-900">Gestão de Clientes</h2>
-        <Button>
-          <i className="fas fa-plus mr-2"></i>
-          Novo Cliente
-        </Button>
+        <NewCustomerModal>
+          <Button>
+            <i className="fas fa-plus mr-2"></i>
+            Novo Cliente
+          </Button>
+        </NewCustomerModal>
       </div>
 
       {/* Customer Stats */}
