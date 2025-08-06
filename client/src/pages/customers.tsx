@@ -10,9 +10,9 @@ import { Skeleton } from "@/components/ui/skeleton";
 export default function Customers() {
   const [filters, setFilters] = useState({
     search: "",
-    type: "",
-    status: "",
-    region: "",
+    type: "all",
+    status: "all",
+    region: "all",
   });
 
   const { data: customers, isLoading } = useQuery({
@@ -20,9 +20,9 @@ export default function Customers() {
     queryFn: async () => {
       const params = new URLSearchParams();
       if (filters.search) params.append('search', filters.search);
-      if (filters.type) params.append('type', filters.type);
-      if (filters.status) params.append('status', filters.status);
-      if (filters.region) params.append('region', filters.region);
+      if (filters.type && filters.type !== 'all') params.append('type', filters.type);
+      if (filters.status && filters.status !== 'all') params.append('status', filters.status);
+      if (filters.region && filters.region !== 'all') params.append('region', filters.region);
       
       const response = await fetch(`/api/customers?${params.toString()}`, {
         credentials: 'include'
@@ -167,7 +167,7 @@ export default function Customers() {
                   <SelectValue placeholder="Todos" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="">Todos</SelectItem>
+                  <SelectItem value="all">Todos</SelectItem>
                   <SelectItem value="restaurante">Restaurante</SelectItem>
                   <SelectItem value="hotel">Hotel</SelectItem>
                   <SelectItem value="bar">Bar</SelectItem>
@@ -182,7 +182,7 @@ export default function Customers() {
                   <SelectValue placeholder="Todos" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="">Todos</SelectItem>
+                  <SelectItem value="all">Todos</SelectItem>
                   <SelectItem value="active">Ativo</SelectItem>
                   <SelectItem value="inactive">Inativo</SelectItem>
                 </SelectContent>
@@ -195,7 +195,7 @@ export default function Customers() {
                   <SelectValue placeholder="Todas" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="">Todas</SelectItem>
+                  <SelectItem value="all">Todas</SelectItem>
                   <SelectItem value="SP">São Paulo</SelectItem>
                   <SelectItem value="RJ">Rio de Janeiro</SelectItem>
                   <SelectItem value="MG">Minas Gerais</SelectItem>

@@ -10,7 +10,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 export default function Orders() {
   const [filters, setFilters] = useState({
     search: "",
-    status: "",
+    status: "all",
     startDate: "",
     endDate: "",
   });
@@ -20,7 +20,7 @@ export default function Orders() {
     queryFn: async () => {
       const params = new URLSearchParams();
       if (filters.search) params.append('search', filters.search);
-      if (filters.status) params.append('status', filters.status);
+      if (filters.status && filters.status !== 'all') params.append('status', filters.status);
       if (filters.startDate) params.append('startDate', filters.startDate);
       if (filters.endDate) params.append('endDate', filters.endDate);
       
@@ -96,7 +96,7 @@ export default function Orders() {
                   <SelectValue placeholder="Todos os status" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="">Todos os status</SelectItem>
+                  <SelectItem value="all">Todos os status</SelectItem>
                   <SelectItem value="pending">Pendente</SelectItem>
                   <SelectItem value="confirmed">Confirmado</SelectItem>
                   <SelectItem value="transit">Em Trânsito</SelectItem>

@@ -10,8 +10,8 @@ import { Skeleton } from "@/components/ui/skeleton";
 export default function Products() {
   const [filters, setFilters] = useState({
     search: "",
-    type: "",
-    region: "",
+    type: "all",
+    region: "all",
     minPrice: "",
     maxPrice: "",
     inStock: true,
@@ -22,8 +22,8 @@ export default function Products() {
     queryFn: async () => {
       const params = new URLSearchParams();
       if (filters.search) params.append('search', filters.search);
-      if (filters.type) params.append('type', filters.type);
-      if (filters.region) params.append('region', filters.region);
+      if (filters.type && filters.type !== 'all') params.append('type', filters.type);
+      if (filters.region && filters.region !== 'all') params.append('region', filters.region);
       if (filters.minPrice) params.append('minPrice', filters.minPrice);
       if (filters.maxPrice) params.append('maxPrice', filters.maxPrice);
       if (filters.inStock !== undefined) params.append('inStock', filters.inStock.toString());
@@ -88,7 +88,7 @@ export default function Products() {
                 <SelectValue placeholder="Todos os tipos" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="">Todos os tipos</SelectItem>
+                <SelectItem value="all">Todos os tipos</SelectItem>
                 <SelectItem value="tinto">Tinto</SelectItem>
                 <SelectItem value="branco">Branco</SelectItem>
                 <SelectItem value="rose">Rosé</SelectItem>
@@ -124,7 +124,7 @@ export default function Products() {
                 <SelectValue placeholder="Todas as regiões" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="">Todas as regiões</SelectItem>
+                <SelectItem value="all">Todas as regiões</SelectItem>
                 <SelectItem value="Bordeaux">Bordeaux</SelectItem>
                 <SelectItem value="Borgonha">Borgonha</SelectItem>
                 <SelectItem value="Champagne">Champagne</SelectItem>
