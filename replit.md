@@ -5,6 +5,7 @@ This is a B2B wine distribution system called "GRAND CRU B2B" built as a full-st
 # User Preferences
 
 Preferred communication style: Simple, everyday language.
+Language preference: Portuguese (Português).
 
 # System Architecture
 
